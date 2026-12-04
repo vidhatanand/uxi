@@ -1,0 +1,24 @@
+{
+  "name": "uxi",
+  "version": "2.5.1",
+  "description": "UX design intelligence for AI coding agents: grounds in your codebase, asks direction with options, explores structurally different concepts plus a wild-card paradigm breaker in parallel, builds clickable prototypes to a high taste bar (respecting strict design systems via DS-EXT, phone-true for native apps and games), and reviews them blind as a human, a multi-persona panel, and an AI agent. Lean, full, map, ui, system, implement, panel and audit modes; machine-readable findings, design system and build specs; host seams for embedding.",
+  "author": {
+    "name": "Vidhat Anand",
+    "url": "https://github.com/vidhatanand"
+  },
+  "license": "MIT",
+  "homepage": "https://github.com/vidhatanand/uxi",
+  "repository": "https://github.com/vidhatanand/uxi",
+  "icon": ".claude-plugin/icon.png",
+  "keywords": [
+    "ux",
+    "design",
+    "prototype",
+    "audit",
+    "mobile",
+    "games",
+    "accessibility",
+    "agents",
+    "design-system"
+  ]
+}

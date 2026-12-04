@@ -1,0 +1,23 @@
+{
+  "schema": "uxi.findings/1",
+  "target": "http://localhost:4400/",
+  "date": "2026-11-08",
+  "mode": "audit",
+  "lenses": ["ux", "ui"],
+  "verdict": "Tickets work for one at a time; bulk close strands agents.",
+  "scope": { "covered": ["agent × close tickets", "admin × assistant approval"], "not_covered": ["billing"] },
+  "findings": [
+    { "id": "U1", "lens": "ux", "severity": "block", "altitude": "interaction", "label": "observed", "participant": "agent", "state": "bulk-close",
+      "what": "Close 3 asks for no reason and shows no receipt", "consequence": "the customer gets no explanation", "fix": "ask a reason once; show the receipt with it",
+      "test": "can the agent say what the customer received?", "reach": { "roles": ["agent"], "journeys": ["close tickets"] },
+      "urls": ["http://localhost:4400/app/tickets.html"], "paths": ["test/fixture-app/app/app.js:40"], "shots": ["shots/03-tickets@1280.png"], "source": "reviews/agent-walk.md" },
+    { "id": "V1", "lens": "ui", "severity": "minor", "altitude": "visual", "label": "fact", "participant": "agent", "state": "tickets",
+      "what": "Two button styles for the same rank", "consequence": "the primary action isn't obvious", "fix": "one filled button per view (Button primary)",
+      "paths": ["test/fixture-app/app/styles.css:12-14"] }
+  ],
+  "system": { "font_sizes": 7, "off_token_colors": 2 },
+  "parity": [ { "operation": "tickets.reopen", "gap": "api_only", "detail": "the API reopens; no screen offers it", "paths": ["test/fixture-app/app/app.js:88"] } ],
+  "walks": [ { "journey": "close tickets", "role": "agent", "participant": "human", "result": "stuck", "at": "bulk-close", "review": "reviews/agent-walk.md" } ],
+  "keep": [ { "what": "The ticket list's status chips", "why": "readable at a glance and named for screen readers" } ],
+  "next": [ { "brief": "Bulk close with one reason and a receipt", "lens": "ux", "findings": ["U1"] } ]
+}

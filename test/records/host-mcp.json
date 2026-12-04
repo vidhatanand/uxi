@@ -1,0 +1,1 @@
+{ "mcpServers": { "host_browser": { "command": "host-browser-mcp", "args": ["mcp", "--browser-only"] } } }

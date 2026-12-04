@@ -1,0 +1,46 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "uxi.host/1",
+  "title": "UXI host file (ux/uxi-host.json or $UXI_HOST): the five seams. Absent: every default.",
+  "type": "object",
+  "required": ["v"],
+  "additionalProperties": false,
+  "properties": {
+    "v": { "const": 1 },
+    "name": { "type": "string" },
+    "browser": { "type": "object", "additionalProperties": false, "properties": {
+      "kind": { "enum": ["playwright", "host"] },
+      "server": { "type": "string", "pattern": "^[a-z][a-z0-9_-]*$", "description": "MCP server name; its tools are browser_navigate, browser_click, browser_type, browser_snapshot, browser_take_screenshot" },
+      "mcp_config": { "type": ["string", "null"], "description": "an MCP config file defining that server (review.mjs process runner)" },
+      "allow_origins": { "type": "array", "items": { "type": "string", "pattern": "^https?://[^/]+$" } },
+      "capture": { "enum": ["local", "browser"], "description": "local: shoot, styles and feel run Playwright here; browser: shots through the browser's screenshot tool, the scripts' checks not measured" },
+      "sessions": { "enum": ["isolated", "shared"], "description": "shared: one browser for the whole run, so one review at a time" } } },
+    "ask": { "type": "object", "additionalProperties": false, "properties": {
+      "kind": { "enum": ["ask_user_question", "tool", "log"] },
+      "tool": { "type": ["string", "null"], "description": "a tool taking {question, options: [{label, description}]}, recommended first" } } },
+    "prototypes": { "type": "object", "additionalProperties": false, "properties": {
+      "kind": { "enum": ["proto", "app-route", "canvas"] },
+      "dir": { "type": ["string", "null"], "description": "canvas: the pulled canvas folder" },
+      "rules": { "type": "string", "description": "canvas: the board format to read" },
+      "entry": { "type": "string", "description": "canvas: the first board" },
+      "commands": { "type": "object", "additionalProperties": { "type": "string" },
+        "description": "command templates with {dir} {board} {template} {message}: new, lint, render, push, serve" } } },
+    "design_system": { "type": "object", "additionalProperties": false, "properties": {
+      "kind": { "enum": ["product", "draft", "strict"] },
+      "name": { "type": ["string", "null"], "description": "strict: design system name (e.g. fire-design)" },
+      "rules": { "type": ["string", "null"], "description": "strict: path to the design system's rules or skill" },
+      "lint": { "type": ["string", "null"], "description": "strict: lint command to run on built screens" },
+      "review": { "type": ["string", "null"], "description": "strict: visual/structural review command" },
+      "propose": { "type": ["string", "null"], "description": "strict: command or workflow for proposing DS-EXT upstream" },
+      "submit": { "type": ["string", "null"], "description": "draft: a command template with {system}; null when the host reads system.json itself" } } },
+    "implementation": { "type": "object", "additionalProperties": false, "properties": {
+      "kind": { "enum": ["uxi", "host"], "description": "uxi: the implement mode builds the approved design in the product's code; host: the host builds it from ship.json (UXI stops at the handoff)" },
+      "note": { "type": "string", "description": "host: how it builds, shown to the person" } } },
+    "review": { "type": "object", "additionalProperties": false, "properties": {
+      "runner": { "enum": ["process", "agents"] },
+      "rereview": { "type": "boolean" } } },
+    "code_dir": { "type": ["string", "null"], "description": "the product's code, read-only, when it is not the working directory" },
+    "blind": { "type": "array", "items": { "type": "string", "minLength": 1 }, "description": "project-relative paths or globs explorers and builders may not open" },
+    "budget_usd": { "type": ["number", "null"], "minimum": 0 }
+  }
+}

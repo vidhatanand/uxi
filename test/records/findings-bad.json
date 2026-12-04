@@ -1,0 +1,8 @@
+{
+  "schema": "uxi.findings/1", "target": "x", "date": "8 Nov", "mode": "audit", "lenses": ["ux"], "verdict": "v",
+  "scope": { "covered": [], "not_covered": [] },
+  "findings": [
+    { "id": "U1", "lens": "ux", "severity": "blocker", "altitude": "interaction", "label": "observed", "participant": "a", "state": "s", "what": "w", "consequence": "c", "fix": "f" },
+    { "id": "U1", "lens": "ux", "severity": "minor", "altitude": "local", "label": "guess", "participant": "a", "state": "s", "what": "w", "consequence": "c" }
+  ]
+}

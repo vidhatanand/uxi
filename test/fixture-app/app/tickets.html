@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tickets — Tidewater</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body class="app">
+<aside class="side">
+  <a class="brand" href="../index.html">Tidewater</a>
+  <nav>
+    <a href="tickets.html" aria-current="page">Tickets</a>
+    <a href="assistant.html">Assistant</a>
+  </nav>
+</aside>
+<main>
+  <header class="bar">
+    <h1>Tickets</h1>
+    <input id="search" type="search" placeholder="Search">
+    <button id="refresh" class="icon">↻</button>
+  </header>
+  <div id="bulk" class="bulk" hidden>
+    <span id="bulk-count"></span>
+    <button id="close-selected" class="btn">Close</button>
+    <button id="assign-selected" class="btn">Assign to me</button>
+  </div>
+  <table id="tickets">
+    <thead><tr><th><input id="all" type="checkbox"></th><th>Subject</th><th>Customer</th><th>Status</th><th>Age</th></tr></thead>
+    <tbody></tbody>
+  </table>
+  <div id="toast" class="toast" hidden></div>
+</main>
+<script src="app.js"></script>
+</body>
+</html>

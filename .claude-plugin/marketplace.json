@@ -1,0 +1,22 @@
+{
+  "name": "uxi",
+  "description": "uxi: UX design intelligence for Claude Code, Codex, Antigravity, and Agent Skills harnesses.",
+  "owner": {
+    "name": "Vidhat Anand",
+    "url": "https://github.com/vidhatanand"
+  },
+  "plugins": [
+    {
+      "name": "uxi",
+      "source": "./",
+      "description": "UX design intelligence: lean, full, map, ui, system, implement, panel and audit modes; wild-card divergence and ambition controls; strict design system compatibility (DS-EXT); native app and mobile game prototypes with measured feel; blind human, multi-persona panel, and agent review; codebase grounding; JSON outputs and host seams.",
+      "author": {
+        "name": "Vidhat Anand",
+        "url": "https://github.com/vidhatanand"
+      },
+      "license": "MIT",
+      "homepage": "https://github.com/vidhatanand/uxi",
+      "repository": "https://github.com/vidhatanand/uxi"
+    }
+  ]
+}

@@ -1,0 +1,48 @@
+{
+  "v": 1,
+  "name": "example-host",
+  "browser": {
+    "kind": "host",
+    "server": "host_browser",
+    "mcp_config": "test/records/host-mcp.json",
+    "allow_origins": [
+      "https://staging.example.test"
+    ],
+    "capture": "browser",
+    "sessions": "shared"
+  },
+  "ask": {
+    "kind": "tool",
+    "tool": "mcp__host_browser__ask_human"
+  },
+  "prototypes": {
+    "kind": "canvas",
+    "dir": "ux/canvas",
+    "rules": "ux/canvas/BOARDS.md",
+    "entry": "Start.board.html",
+    "commands": {
+      "new": "host-cli design new {board} --from {template}",
+      "lint": "host-cli design lint {dir}",
+      "render": "host-cli design render {board}",
+      "push": "host-cli design push {dir} -m {message}"
+    }
+  },
+  "design_system": {
+    "kind": "draft",
+    "submit": null
+  },
+  "review": {
+    "runner": "agents",
+    "rereview": true
+  },
+  "blind": [
+    "web/src/legacy",
+    "web/src/pages/*.tsx"
+  ],
+  "budget_usd": 8,
+  "implementation": {
+    "kind": "host",
+    "note": "An approved board becomes a task; the delivery run builds it and visual acceptance checks it."
+  },
+  "code_dir": "/work/checkouts/shop"
+}

@@ -1,0 +1,87 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "uxi.ship/1",
+  "title": "UXI ship: a design run's handoff, with a build spec per screen",
+  "type": "object",
+  "required": ["schema", "title", "slug", "version", "status", "mode", "open", "model", "serves", "checked", "believed", "risks", "mock", "review", "screens"],
+  "additionalProperties": false,
+  "properties": {
+    "schema": { "const": "uxi.ship/1" },
+    "title": { "type": "string", "minLength": 1 },
+    "slug": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]*$" },
+    "version": { "type": "string", "pattern": "^([A-Z]-)?v\\d+$" },
+    "status": { "enum": ["complete", "partial"] },
+    "missing": { "$ref": "#/$defs/strings", "description": "what keeps it partial" },
+    "mode": { "enum": ["lean", "full", "ui", "system", "map"] },
+    "open": { "type": "string", "minLength": 1, "description": "URL or command" },
+    "model": { "type": "string", "minLength": 1 },
+    "serves": { "$ref": "#/$defs/strings" },
+    "alternative": { "type": "object", "required": ["name", "wins_when"], "additionalProperties": false,
+      "properties": { "name": { "type": "string" }, "wins_when": { "type": "string" } } },
+    "checked": { "$ref": "#/$defs/strings", "description": "observed" },
+    "believed": { "$ref": "#/$defs/strings", "description": "guess" },
+    "risks": { "$ref": "#/$defs/strings" },
+    "mock": { "$ref": "#/$defs/strings" },
+    "ds_extensions": { "$ref": "#/$defs/strings", "description": "new components or patterns needed outside a strict design system (DS-EXT)" },
+    "review": {
+      "type": "object", "required": ["blind", "rereviewed"], "additionalProperties": false,
+      "properties": {
+        "blind": { "enum": ["completed", "stuck", "blocked", "skipped"] },
+        "agent": { "enum": ["completed", "stuck", "blocked", "skipped", "n/a"] },
+        "reviewed_version": { "type": "string" },
+        "rereviewed": { "type": "boolean", "description": "the shipped version was re-reviewed blind" }
+      }
+    },
+    "system": { "type": "string", "description": "path of system.json, when the run defined or changed the system" },
+    "findings": { "type": "string", "description": "path of findings.json" },
+    "screens": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/screen" } },
+    "implementation": { "$ref": "#/$defs/implementation" },
+    "next": { "$ref": "#/$defs/strings" }
+  },
+  "$defs": {
+    "strings": { "type": "array", "items": { "type": "string", "minLength": 1 } },
+    "check": { "type": "object", "required": ["command", "result"], "additionalProperties": false,
+      "properties": { "command": { "type": "string", "minLength": 1 }, "result": { "enum": ["pass", "fail", "none"] }, "detail": { "type": "string" } } },
+    "implementation": {
+      "type": "object",
+      "description": "implement mode: the approved design built in the product's code, on a branch the person merges",
+      "required": ["status", "branch", "base", "tests", "lint", "compare", "off_token_new", "review"],
+      "additionalProperties": false,
+      "properties": {
+        "status": { "enum": ["complete", "partial"] },
+        "gaps": { "$ref": "#/$defs/strings" },
+        "branch": { "type": "string", "minLength": 1, "not": { "enum": ["main", "master", "trunk", "develop", "default"] } },
+        "base": { "type": "string", "minLength": 1 },
+        "commits": { "$ref": "#/$defs/strings" },
+        "tests": { "type": "array", "items": { "$ref": "#/$defs/check" } },
+        "lint": { "type": "array", "items": { "$ref": "#/$defs/check" } },
+        "compare": { "type": "array", "items": { "type": "object", "required": ["screen", "width", "verdict"], "additionalProperties": false,
+          "properties": { "screen": { "type": "string" }, "width": { "type": "integer" }, "mismatch": { "type": "number", "minimum": 0 },
+            "verdict": { "enum": ["ok", "differs", "missing", "accepted"] }, "image": { "type": "string" }, "note": { "type": "string" } } } },
+        "off_token_new": { "type": "integer", "minimum": 0, "description": "styles.mjs --changed: source literals and off-token values in the new code" },
+        "review": { "type": "object", "required": ["blind", "agent"], "additionalProperties": false,
+          "properties": { "blind": { "enum": ["completed", "stuck", "blocked", "skipped"] }, "agent": { "enum": ["completed", "stuck", "blocked", "skipped", "n/a"] } } },
+        "mock": { "$ref": "#/$defs/strings", "description": "every mock left in the code, labelled there too" }
+      }
+    },
+    "screen": {
+      "type": "object",
+      "required": ["id", "name", "url", "states", "baseline", "acceptance", "tokens", "components"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]*$" },
+        "name": { "type": "string", "minLength": 1 },
+        "url": { "type": "string", "minLength": 1, "description": "the prototype URL (with ?state=) or board file" },
+        "board": { "type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9 _-]*\\.board\\.html$" },
+        "states": { "$ref": "#/$defs/strings" },
+        "baseline": { "type": "array", "minItems": 1, "items": { "type": "string", "pattern": "\\.(png|jpe?g|webp)$" } },
+        "acceptance": { "type": "array", "minItems": 1, "items": { "type": "string", "minLength": 1 }, "description": "checkable criteria a coding agent builds to" },
+        "tokens": { "type": "array", "items": { "type": "string", "pattern": "^[a-zA-Z][a-zA-Z0-9-]*(\\.[a-z0-9][a-z0-9-]*)+$" }, "description": "dotted names in system.json" },
+        "components": { "type": "array", "items": { "type": "string", "pattern": "^[A-Z][A-Za-z0-9]*$" } },
+        "data": { "$ref": "#/$defs/strings", "description": "objects and fields the screen reads or writes (path)" },
+        "mock": { "$ref": "#/$defs/strings" },
+        "ds_extensions": { "$ref": "#/$defs/strings", "description": "strict design system extensions (DS-EXT) used on this screen" }
+      }
+    }
+  }
+}

@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Assistant — Tidewater</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body class="app">
+<aside class="side">
+  <a class="brand" href="../index.html">Tidewater</a>
+  <nav>
+    <a href="tickets.html">Tickets</a>
+    <a href="assistant.html" aria-current="page">Assistant</a>
+  </nav>
+</aside>
+<main>
+  <header class="bar"><h1>Assistant</h1></header>
+  <section class="task">
+    <p>Draft replies for all open tickets. You approve each one before it's sent.</p>
+    <button id="run" class="btn primary">Run</button>
+    <div id="progress" hidden><div class="spinner"></div><span id="progress-text">Working…</span></div>
+    <ul id="drafts" class="drafts"></ul>
+  </section>
+  <div id="toast" class="toast" hidden></div>
+</main>
+<script src="app.js"></script>
+</body>
+</html>

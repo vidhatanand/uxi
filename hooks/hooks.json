@@ -1,0 +1,17 @@
+{
+  "description": "Keeps ux blind reviewers blind, ux explorers independent, and explorers and builders out of blind paths.",
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Read|Grep|Glob|Bash|Edit|Write|NotebookEdit|mcp__playwright__browser_navigate|mcp__host_browser__browser_navigate",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"${CLAUDE_PLUGIN_ROOT}/hooks/guard.mjs\"",
+            "timeout": 5
+          }
+        ]
+      }
+    ]
+  }
+}

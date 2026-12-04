@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Feel fixture</title>
+<style>button{font:16px system-ui;padding:14px 20px;margin:20px} .on{background:#2a6;color:#fff}</style></head>
+<body><main><h1>Feel fixture</h1>
+<button id="fast" type="button">Fast</button>
+<button id="slow" type="button">Slow</button>
+<div id="pad" style="height:300px;background:#eee;position:relative;touch-action:none"><i id="dot" style="position:absolute;width:24px;height:24px;border-radius:50%;background:#2a6"></i></div>
+</main>
+<script>
+fast.onclick = () => fast.classList.toggle('on');
+// Planted: feedback only after 350ms of blocked main thread.
+slow.onclick = () => { const end = performance.now() + 350; while (performance.now() < end) {} slow.classList.toggle('on'); };
+pad.addEventListener('touchmove', (e) => { const r = pad.getBoundingClientRect(), t = e.touches[0]; dot.style.transform = `translate(${t.clientX - r.left}px,${t.clientY - r.top}px)`; });
+</script></body></html>

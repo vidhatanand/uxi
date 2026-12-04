@@ -1,0 +1,115 @@
+{
+  "schema": "uxi.ship/1",
+  "title": "Bulk close with a receipt",
+  "slug": "bulk-close",
+  "version": "v2",
+  "status": "complete",
+  "mode": "lean",
+  "open": "node serve.mjs ux/bulk-close/proto/v2 4321 \u2192 http://localhost:4321/",
+  "model": "Pick tickets, give one reason, see what each customer got.",
+  "serves": [
+    "support agent",
+    "ui-agent"
+  ],
+  "alternative": {
+    "name": "Close then explain",
+    "wins_when": "reasons are always the same"
+  },
+  "checked": [
+    "blind reviewer completed bulk close cold (v1)"
+  ],
+  "believed": [
+    "one reason suits most batches"
+  ],
+  "risks": [
+    "v2 verified by re-shoot, not re-reviewed blind"
+  ],
+  "mock": [
+    "sending the customer email"
+  ],
+  "review": {
+    "blind": "completed",
+    "agent": "completed",
+    "reviewed_version": "v1",
+    "rereviewed": false
+  },
+  "system": "../fixture/system.json",
+  "findings": "findings.json",
+  "screens": [
+    {
+      "id": "close-sheet",
+      "name": "Close tickets",
+      "url": "http://localhost:4321/#/close?state=reason",
+      "states": [
+        "reason",
+        "sending",
+        "done",
+        "error"
+      ],
+      "baseline": [
+        "shots/v2/02-close@1280.png",
+        "shots/v2/02-close@390.png"
+      ],
+      "acceptance": [
+        "Close is disabled until a reason is given",
+        "Done lists each ticket with the reason sent",
+        "Back after Done shows the receipt, not the form"
+      ],
+      "tokens": [
+        "color.accent",
+        "space.4",
+        "typography.label"
+      ],
+      "components": [
+        "Button"
+      ],
+      "data": [
+        "ticket.status (app/app.js:40)"
+      ]
+    }
+  ],
+  "next": [
+    "the 5-person test"
+  ],
+  "implementation": {
+    "status": "complete",
+    "branch": "main",
+    "base": "main",
+    "commits": [
+      "a1b2c3d Close sheet with one reason"
+    ],
+    "tests": [
+      {
+        "command": "npm test",
+        "result": "pass"
+      }
+    ],
+    "lint": [
+      {
+        "command": "npm run lint",
+        "result": "pass"
+      }
+    ],
+    "compare": [
+      {
+        "screen": "02",
+        "width": 390,
+        "mismatch": 0.004,
+        "verdict": "ok",
+        "image": "compare/02@390.png"
+      },
+      {
+        "screen": "02",
+        "width": 1280,
+        "mismatch": 0.011,
+        "verdict": "differs"
+      }
+    ],
+    "off_token_new": 3,
+    "review": {
+      "blind": "stuck",
+      "agent": "completed"
+    },
+    "mock": []
+  }
+}

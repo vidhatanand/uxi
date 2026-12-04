@@ -1,0 +1,45 @@
+{
+  "schema": "uxi.system/1",
+  "name": "Drift fixture",
+  "platform": "web_app",
+  "source": "measured",
+  "tokens": {
+    "color": {
+      "text": { "$type": "color", "$value": "#1a1a1a", "$extensions": { "org.uxi.dark": "#f2f2f2" } },
+      "background": { "$type": "color", "$value": "#ffffff", "$extensions": { "org.uxi.dark": "#111111" } },
+      "accent": { "$type": "color", "$value": "#00aa66", "$extensions": { "org.uxi.dark": "#33cc88" } },
+      "on-primary": { "$type": "color", "$value": "#ffffff" }
+    },
+    "font": { "family": { "sans": { "$type": "fontFamily", "$value": ["system-ui", "Helvetica Neue"] } } },
+    "typography": {
+      "body": { "$type": "typography", "$value": { "fontFamily": "{font.family.sans}", "fontSize": "16px", "lineHeight": 1.5, "fontWeight": 400, "letterSpacing": "0px" } },
+      "label": { "$type": "typography", "$value": { "fontFamily": "{font.family.sans}", "fontSize": "14px", "lineHeight": 1.4, "fontWeight": 500, "letterSpacing": "0px" } }
+    },
+    "space": { "2": { "$type": "dimension", "$value": "8px" }, "4": { "$type": "dimension", "$value": "1rem" } },
+    "radius": { "md": { "$type": "dimension", "$value": "6px" } },
+    "shadow": { "card": { "$type": "shadow", "$value": [{ "color": "#00000022", "offsetX": "0px", "offsetY": "1px", "blur": "2px", "spread": "0px" }] } },
+    "easing": { "standard": { "$type": "cubicBezier", "$value": [0.2, 0, 0, 1] } }
+  },
+  "components": [
+    {
+      "name": "Button",
+      "purpose": "Starts an action on the current object.",
+      "variants": ["primary", "secondary"],
+      "states": ["default", "hover", "focus", "disabled", "loading"],
+      "paths": ["test/fixture/drift.html:6"],
+      "tokens": ["color.accent", "color.on-primary", "radius.md", "space.2", "space.4", "typography.label"],
+      "usage": "One primary per view; the verb names the result.",
+      "do": ["Name the result: Save draft"],
+      "dont": ["Two filled buttons side by side"],
+      "api": {
+        "props": [
+          { "name": "variant", "type": "enum", "values": ["primary", "secondary"], "default": "primary" },
+          { "name": "disabled", "type": "boolean", "default": "false" },
+          { "name": "onClick", "type": "function", "required": true, "description": "Runs the action." }
+        ],
+        "parts": [{ "name": "label", "description": "The verb and object." }],
+        "example": "<ds-component name=\"Button\" variant=\"primary\" on-click=\"{{save}}\">Save</ds-component>"
+      }
+    }
+  ]
+}
