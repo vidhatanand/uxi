@@ -34,7 +34,7 @@ A UX/UI design intelligence plugin and Agent Skill for software used by humans a
 - **2.5.1**: Public MIT release, multi-harness support (`install.sh --claude|--codex|--antigravity|--agents|--all`, `SKILL.md` harness note), anonymized generic host seam (`host_browser`, `example-host`, `<ds-component>`), `.claude-plugin/icon.png` + author/license/repository metadata passing `claude plugin validate . --profile directory`.
 
 ## Editing conventions
-- Minimal words. If a line doesn't change behavior, delete it.
+- Minimal words. If a line doesn't change behavior, delete it (every line must change agent behavior).
 - One home per idea. Formats live in `records.md`; agents inline only what they need, because blind agents can't read files.
 - Before pushing, run `./test/run.sh` and `claude plugin validate . --profile directory`.
-- Never commit generated `ux/` output or `test/out/`.
+- Never commit v1 material or generated output (`ux/`, `test/out/`).
