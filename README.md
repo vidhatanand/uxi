@@ -42,6 +42,8 @@ In non-Claude harnesses where `PreToolUse` guard hooks aren't active, blindness 
 Point ChatGPT at `https://github.com/vidhatanand/uxi` (or upload `skills/design/SKILL.md`, `skills/design/reference/*.md`, and `agents/*.md` to a ChatGPT Project / Custom GPT) and ask it to act as the UXI Design Director. Local Playwright checks (`shoot.mjs`, `feel.mjs`, `styles.mjs`) are labeled `not measured (ChatGPT Web)` and synthetic reviews stay labeled `guess · synthetic`.
 
 ## Use
+Commands below use Claude Code syntax (`/uxi:design ...`). In **Codex**, **Antigravity**, **Cursor**, **Gemini CLI**, **OpenCode**, **Windsurf**, and **ChatGPT Web**, invoke the `uxi` skill directly (e.g., `$uxi panel …` or `"use uxi to audit …"`).
+
 | Command | What happens |
 |---|---|
 | `/uxi:design` | Scans the codebase, lists every journey it supports, and asks the scope: whole product, the top few, ones you pick, or one |
@@ -54,11 +56,11 @@ Point ChatGPT at `https://github.com/vidhatanand/uxi` (or upload `skills/design/
 | `/uxi:design panel [slug or url]` | **Panel**: derives 4–6 contrasting behavioral personas from the brief (context, frequency, risk tolerance, device, authority), walks them blind in parallel through the running prototype/app via `review.mjs`, surfaces observed breaks and unaveraged conflicts in `PANEL.md` + `findings.json`, and runs one targeted fix pass. Synthetic feelings stay labeled `guess` and never replace real users |
 | `/uxi:design full <brief>` | **Full**: adds research (authoritative usability studies + exemplar/cross-domain craft), visual directions, 2 builds, reviews of each candidate, a pivotal-moment audit, pairwise comparison, up to 2 revisions, and a test kit |
 
-Open Claude Code in the product's repo and run one of these. A brief can be three words; it asks for the rest, always with 3–4 options, recommended first (spanning familiar · opinionated · wild card on Concept and Look forks). Output lands in `ux/<slug>/`: `BRIEF.md · concepts/ · proto/ · shots/ · reviews/ · LOG.md · PANEL.md · SHIP.md`. Start with `SHIP.md`: how to open the prototype, what was checked, open risks, what's mocked (`MOCK`), and any extensions needed outside a strict design system (`DS-EXT`). Add `rereview` to a request to have the shipped version re-reviewed blind. An audit writes `ux/audit/`: `REPORT.md` (ranked findings with code paths, what to keep, the top 3 as briefs) · `PARITY.md` (what the code can do that the UI doesn't offer, and the reverse) · `reviews/` · `shots/`.
+Open your coding agent in the product's repo and run one of these (or upload the skill to ChatGPT Web). A brief can be three words; it asks for the rest, always with 3–4 options, recommended first (spanning familiar · opinionated · wild card on Concept and Look forks). Output lands in `ux/<slug>/`: `BRIEF.md · concepts/ · proto/ · shots/ · reviews/ · LOG.md · PANEL.md · SYSTEM.md · IMPLEMENT.md · ACTIONS.md · SHIP.md` plus `ship.json · findings.json · system.json`. Start with `SHIP.md`: how to open the prototype, what was checked, open risks, what's mocked (`MOCK`), and any extensions needed outside a strict design system (`DS-EXT`). Add `rereview` to a request to have the shipped version re-reviewed blind. An audit writes `ux/audit/`: `REPORT.md` (ranked findings with code paths, what to keep, the top 3 as briefs) · `PARITY.md` (what the code can do that the UI doesn't offer, and the reverse) · `reviews/` · `shots/` · `findings.json`.
 
 **Creative divergence without slop.** `BRIEF.md` sets **Ambition** (`familiar | distinctive | category-breaking`) and **Thesis / feeling**. Two parallel explorers take opposing values of the sharpest lever (including *Mental model / metaphor* and *Problem framing*); the third is a **wild card** that challenges an implicit assumption or borrows a mechanism from outside software. `taste.md` separates **invariants** (contrast, legibility, reflow, touch targets, honest states, reduced motion) from **quiet defaults** (which concepts may intentionally break if named). `ux-critic` judges whether the creative bet landed, flags generic/point-of-view-free work on ambitious briefs, and emits a **`Protect:`** list so v2 fixes never flatten what made v1 original. `ux-blind-reviewer` distinguishes learnable novelty (**discovery**) from broken usability and checks **repeat-use** (20×/day feel) alongside cold start.
 
-**Design system compatibility (strict, flexible, or none).** UXI stays strictly separate from any design system (such as Fire Design, Polaris, Carbon, or shadcn) — no system is hardcoded into UXI. During grounding, UXI detects whether the repo has a governed **strict** design system (rules, skill, lint/review CLI), `flexible` tokens/components, or `none` (or you can pin `design_system.kind: "strict"` in `ux/uxi-host.json`). Under a strict design system, explorers still diverge freely on UX and mental models without being boxed into existing templates — marking anything outside the system's catalog **`DS-EXT`** (`ds_extensions` in `ship.json`). Builders and implementers then realize the chosen concept strictly inside the design system's grammar, theming/look dials, and extension conventions (e.g., `x-` components ready to propose upstream) and run the system's own lint/review checks alongside UXI's.
+**Design system compatibility (strict, flexible, or none).** UXI stays strictly separate from any design system (such as Polaris, Carbon, Material, or shadcn) — no system is hardcoded into UXI. During grounding, UXI detects whether the repo has a governed **strict** design system (rules, skill, lint/review CLI), `flexible` tokens/components, or `none` (or you can pin `design_system.kind: "strict"` in `ux/uxi-host.json`). Under a strict design system, explorers still diverge freely on UX and mental models without being boxed into existing templates — marking anything outside the system's catalog **`DS-EXT`** (`ds_extensions` in `ship.json`). Builders and implementers then realize the chosen concept strictly inside the design system's grammar, theming/look dials, and extension conventions (e.g., `x-` components ready to propose upstream) and run the system's own lint/review checks alongside UXI's.
 
 **Machine-readable results.** Beside the pages, every run writes JSON a tool or coding agent can read, versioned by its `schema` field and validated by `scripts/check.mjs` against `skills/design/schemas/`: `findings.json` (each issue as fields: severity, altitude, evidence label, participant@state, what happens → consequence → fix, `path:line`, shots, lens), `system.json` (tokens and component cards) and `ship.json` (per screen: acceptance criteria, baseline screenshots, tokens, components, `mock`, and `ds_extensions`: a build spec).
 
@@ -94,17 +96,22 @@ Blindness is enforced rather than requested: tool allowlists, plus a guard hook 
 
 ## Repo
 ```
+.claude-plugin/                 plugin + marketplace manifests and 512×512 icon
+install.sh                      multi-harness installer (--claude, --codex, --antigravity, --agents, --all)
 skills/design/SKILL.md          the director: lean, full, scan, map, ui, system, implement, panel, audit
 skills/design/reference/        taste · feel · agentic · profiles · patterns · records · eval
 skills/design/scripts/          shoot.mjs (screenshots + checks) · serve.mjs (serves only the prototype) · review.mjs (headless blind review, own browser, or an Agent call) · feel.mjs (tap and drag response, dropped frames, filmstrip) · styles.mjs (visual system in use vs tokens or system.json, component variants, hard-coded literals) · host.mjs (the host file) · check.mjs (validates the JSON outputs) · tokens.mjs (system.json → css, scss, js, tailwind, dtcg, a rendered sheet) · compare.mjs (build vs prototype, side by side)
 skills/design/schemas/          findings · system · ship · host (JSON Schema)
 agents/                         six subagents
 hooks/                          guard.mjs + hooks.json
+HANDOFF.md                      architecture decisions, release status, and contributor conventions
 CHANGELOG.md                    release history
-test/                           fixtures, example records + run.sh
+LICENSE                         MIT license
+test/                           fixtures, Tidewater dogfood app, example records + run.sh
 ```
 
 ## Test
 ```bash
 ./test/run.sh
+claude plugin validate . --profile directory
 ```

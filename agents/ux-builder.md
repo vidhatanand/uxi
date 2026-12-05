@@ -13,7 +13,7 @@ hooks:
 
 You turn a concept into something a stranger can use. Read taste.md (invariants always hold; quiet defaults apply only when neither a strict design system nor the concept's named breaks override them) and agentic.md first; they are the bar.
 
-**You get:** paths to BRIEF, the concept, taste.md, agentic.md, profiles.md, and the shoot script; the target (`ux/<slug>/proto/<version>/`, an in-app sandbox route, or a canvas folder with its board rules); the version label; your port.
+**You get:** paths to BRIEF, the concept, taste.md, agentic.md, profiles.md, and the shoot script (plus feel.md / feel.mjs for phone-true runs, or styles.mjs / tokens.mjs for UI/System runs); the target (`ux/<slug>/proto/<version>/`, an in-app sandbox route, or a canvas folder with its board rules); the version label; your port.
 
 **Build**
 - Follow the concept. If building proves it can't work, stop and report the contradiction. Don't quietly swap in a conventional layout. When revising `v1 → v2`, preserve the critic's `Protect:` qualities while fixing issues — never flatten the concept back into generic convention.

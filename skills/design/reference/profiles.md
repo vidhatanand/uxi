@@ -1,6 +1,6 @@
 # Profiles
 
-Pick one or two in BRIEF. A profile fixes what wins comparisons, where the pivotal moments usually are, and how taste flexes. The specific participants still outrank the category. Products that span profiles (a SaaS with a marketing site) get priorities per journey.
+Pick one or two in BRIEF alongside **Ambition** (`familiar | distinctive | category-breaking`) and **Thesis / feeling**. A profile fixes what wins comparisons, where the pivotal moments usually are, and how taste flexes. The specific participants still outrank the category. Products that span profiles (a SaaS with a marketing site) get priorities per journey.
 
 | Profile | Wins comparisons | Usual pivotal moments | Agent participants | Taste flex | Traps |
 |---|---|---|---|---|---|
@@ -20,4 +20,4 @@ Pick one or two in BRIEF. A profile fixes what wins comparisons, where the pivot
 ## Notes
 - **Marketing and content**: the copy and information architecture *are* the design. Add a content inventory (claims and their proof, audiences and their questions) to BRIEF. Search and answer engines are participants: one `h1`, ordered headings, a real `<title>`, `lang`, structured data where it fits, fast first paint.
 - **Native app and game**: read `feel.md`. Prototypes are phone-true web, or the repo's own stack when it runs here. Label gestures, haptics, and OS sheets as *represented*.
-- **Expressive profiles** may break taste.md's quiet defaults on purpose. Name the break and keep essentials, orientation, and reduced motion intact.
+- **Expressive profiles — or any concept with `distinctive` / `category-breaking` ambition** — may break taste.md's quiet defaults on purpose. Name the break and keep taste.md's Invariants (contrast, legibility, reflow, touch targets, honest states, reduced motion) intact.

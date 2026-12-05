@@ -24,7 +24,7 @@ A UX/UI design intelligence plugin and Agent Skill for software used by humans a
 - **Blind reviewer & agent tester isolation**: in Claude Code, `PreToolUse` hooks + tool allowlists deny `file:` URLs, `/ux/`, `.md`, `.map`, `/src/`, `/@fs/`, and disallowed origins; `ux-agent-tester` also disables screenshots so it perceives only the accessibility tree. In harnesses without `PreToolUse` hooks, isolation relies on tool scoping and prompt boundaries (labeled `soft-blind`).
 - **`serve.mjs`** serves only the prototype folder and refuses `.md`, `.map`, and `canvas.json`.
 - **`shoot.mjs`** keeps `isMobile` off in width passes (mobile emulation widens layouts and hides overflow) and adds a `--device=phone` pass when needed.
-- **Multi-harness installer (`install.sh`)**: supports `--claude`, `--codex`, `--antigravity`, `--agents`, and `--all`.
+- **Multi-harness installer (`install.sh`)**: supports `--claude`, `--codex`, `--antigravity`, `--agents`, and `--all`; ChatGPT Web usage is documented in `README.md` (`not measured (ChatGPT Web)` / `guess · synthetic`).
 - **`test/fixture-app/`** is the dogfood target (marketing page, list with bulk action, assistant flow with planted debt). Run from a scratch copy so `ux/` never lands here.
 
 ## Release status
@@ -32,9 +32,10 @@ A UX/UI design intelligence plugin and Agent Skill for software used by humans a
 - **2.3.0 – 2.4.2**: Five host seams (`host.mjs`, `host.schema.json`), `system` mode (`system.json`, `tokens.mjs`), `implement` mode (`compare.mjs`, `styles.mjs --changed`), `check.mjs` JSON schema validator, `code_dir`, `Blind:` guard enforcement, canvas board seam.
 - **2.5.0**: Creative divergence & anti-convergence (`Ambition`, `Thesis / feeling`, Mental-model & Problem-framing levers, mandatory Wild Card explorer, spatial sketch option, `taste.md` Invariants vs Quiet defaults, `Protect:` & `generic / no point of view` in `ux-critic`, `discovery` & `Repeat-use` in `ux-blind-reviewer`, exemplar/cross-domain craft in `ux-researcher`, de-biased Concept/Look asks); generic `strict` design system seam (`DS-EXT`, `ds_extensions`); blind multi-persona walkthrough `panel` mode (`PANEL.md`, `mode: "panel"`).
 - **2.5.1**: Public MIT release, multi-harness support (`install.sh --claude|--codex|--antigravity|--agents|--all`, `SKILL.md` harness note), anonymized generic host seam (`host_browser`, `example-host`, `<ds-component>`), `.claude-plugin/icon.png` + author/license/repository metadata passing `claude plugin validate . --profile directory`.
+- **Post-2.5.1 docs & hygiene**: Folded `CLAUDE.md` into `HANDOFF.md` so `claude plugin validate . --profile directory` passes with 0 warnings; synced all docs and reference pages (`README.md`, `SKILL.md`, `records.md`, `profiles.md`, `patterns.md`, `eval.md`) with `2.5.0`–`2.5.1` features and removed remaining internal DS examples.
 
 ## Editing conventions
-- Minimal words. If a line doesn't change behavior, delete it (every line must change agent behavior).
+- Minimal words: every line must change agent behavior; if not, delete it.
 - One home per idea. Formats live in `records.md`; agents inline only what they need, because blind agents can't read files.
 - Before pushing, run `./test/run.sh` and `claude plugin validate . --profile directory`.
 - Never commit v1 material or generated output (`ux/`, `test/out/`).

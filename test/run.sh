@@ -106,7 +106,7 @@ printf '%s' "$r" | grep -q 'background:var(--color-accent)' && printf '%s' "$r" 
 rc=0; r=$(node skills/design/scripts/check.mjs test/records/ship-impl-bad.json) || rc=$?
 [ $rc -eq 1 ] && printf '%s' "$r" | grep -q 'branch: "main" is not allowed' && printf '%s' "$r" | grep -q 'complete, but blind review stuck' && printf '%s' "$r" | grep -q 'off-token values in the new code'; ok "check: implementation gaps refuse complete" $?
 # 2.5.0: strict design system seam, DS-EXT in ship.json, panel mode in findings.json, creativity prompt contracts.
-printf '{"v":1,"design_system":{"kind":"strict","name":"fire-design","rules":"AGENT-RULES.md","lint":"npx fire lint","review":"npx fire review","propose":"npx fire propose"}}' > $OUT/host-strict.json
+printf '{"v":1,"design_system":{"kind":"strict","name":"acme-ds","rules":"AGENT-RULES.md","lint":"npx ds-cli lint","review":"npx ds-cli review","propose":"npx ds-cli propose"}}' > $OUT/host-strict.json
 has "host: strict design system valid" "$(UXI_HOST=$OUT/host-strict.json node skills/design/scripts/host.mjs)" '"kind": "strict"'
 printf '{"v":1,"design_system":{"kind":"strict"}}' > $OUT/host-strict-bad.json
 rc=0; r=$(UXI_HOST=$OUT/host-strict-bad.json node skills/design/scripts/host.mjs 2>&1) || rc=$?

@@ -1,6 +1,6 @@
 # Patterns
 
-Patterns are hypotheses. Pick one for a participant's need, and name the condition under which it fails.
+Patterns are hypotheses. Pick one for a participant's need and name the condition under which it fails — or break one intentionally when your concept calls for it, and name the break.
 
 | # | Family | Use when | Breaks when | Test it by |
 |---|---|---|---|---|
@@ -18,14 +18,15 @@ Patterns are hypotheses. Pick one for a participant's need, and name the conditi
 | 12 | Narrative and expression | Identity, atmosphere, or discovery is the point | Spectacle blocks essentials; forced motion | Explore freely; reach essentials directly; use reduced motion |
 | 13 | Motion and state | A change or continuity is hard to perceive | Animation delays repeat work, or alone carries meaning | Understand every state change with motion off |
 | 14 | Delegation (see agentic.md) | A human and an agent share a task | Approval spam; a confident, unverified "done" | Agent starts, hits ambiguity, hands off; human changes scope; work resumes safely |
+| 15 | Remove the interaction | A step exists for the system's convenience | It removes consent, control, or learning | Discover and correct the inference; authority intact |
 | 16 | Primary action placement (FAB, bottom bar, inline) | One action dominates the screen | Several equal actions; it covers content; two of them | One-thumb reach; scroll a long list; is the main action obvious? |
 | 17 | Gestures as shortcuts | A frequent action on an item | It's the only way; it fights a system gesture | Do it with no gesture; discover it once, in context |
 | 18 | Home / launch surface | Returning people have one next thing | A dashboard of everything; empty on day one | Cold open: name the one next thing; day-one empty state |
 | 19 | Micro-feedback | Any touch that changes state | Late feedback; motion alone carries meaning | Response measured under 100ms; makes sense with motion off |
-| 15 | Remove the interaction | A step exists for the system's convenience | It removes consent, control, or learning | Discover and correct the inference; authority intact |
 
 ## Moves, for when you're stuck
 Reframe · subtract · add what's missing · invert (result before setup) · reorder · change the unit · externalize memory · let them try · transfer a mechanism (say where the analogy breaks) · redistribute work · change the context · protect the expression · reverse the favorite (when would it be wrong?).
 
 ## Seed sources (read before citing)
-NN/g: progressive disclosure, information scent, recognition vs. recall · Don Norman: design as communication, emotional design, rethinking design thinking · GOV.UK Service Manual: learning user needs · Microsoft: Guidelines for Human-AI Interaction · Apple HIG: tab bars · IBM Carbon: data tables · W3C WCAG 2.2.
+Usability canons: NN/g (progressive disclosure, information scent, recognition vs. recall) · Don Norman (design as communication, emotional design, rethinking design thinking) · GOV.UK Service Manual · Microsoft Guidelines for Human-AI Interaction · Apple HIG · IBM Carbon · W3C WCAG 2.2.
+Craft & mechanism precedents (see `ux-researcher.md`): inspect 2–3 best-in-class products or non-software analogies (industrial design, instruments, architecture, games, print) for why the mechanism works and where the analogy breaks.

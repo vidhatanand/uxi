@@ -2,6 +2,13 @@
 
 All notable changes to `uxi` are documented here.
 
+## Unreleased
+
+### Docs & reference alignment
+- Folded `CLAUDE.md` into `HANDOFF.md` and removed root `CLAUDE.md`, clearing the plugin-directory validation warning (`claude plugin validate . --profile directory` now passes with 0 warnings).
+- Synced every documentation and reference page (`README.md`, `HANDOFF.md`, `skills/design/SKILL.md`, `reference/records.md`, `reference/profiles.md`, `reference/patterns.md`, `reference/eval.md`, `agents/ux-builder.md`, `test/fixture-app/README.md`) with `v2.5.0`–`v2.5.1` multi-harness, creative divergence (`Ambition`, `Protect:`, wild-card), strict design system (`DS-EXT`), and `panel` changes.
+- Replaced remaining internal design-system example names with generic public examples across `README.md`, `CHANGELOG.md`, `host.schema.json`, and `test/run.sh`.
+
 ## 2.5.1 — 2026-12-04
 
 ### Public plugin release & multi-harness support
@@ -21,7 +28,7 @@ All notable changes to `uxi` are documented here.
 - **De-biased Concept & Look forks**: options span familiar · sharp/opinionated · wild card with explicit bet and upside, prohibiting automatic fallback to watered-down hybrids.
 
 ### Strict design system seam (design-system agnostic)
-- Keeps `uxi` completely separate from any specific design system (such as Fire Design, Polaris, Carbon, or shadcn).
+- Keeps `uxi` completely separate from any specific design system (such as Polaris, Carbon, Material, or shadcn).
 - `BRIEF.md` records `Design system: strict | flexible | none`, and `ux/uxi-host.json` (`host.schema.json`, `host.mjs`) adds `design_system.kind: "strict"` with optional `name`, `rules`, `lint`, `review`, and `propose`.
 - Under a strict design system, explorers still diverge unconstrained on UX/mental models and mark catalog gaps **`DS-EXT`** (`ds_extensions` in `ship.schema.json` and `SHIP.md`); builders and implementers follow the design system's grammar, theming/look dials, extension conventions, and lint/review checks.
 

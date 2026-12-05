@@ -27,7 +27,7 @@
         "description": "command templates with {dir} {board} {template} {message}: new, lint, render, push, serve" } } },
     "design_system": { "type": "object", "additionalProperties": false, "properties": {
       "kind": { "enum": ["product", "draft", "strict"] },
-      "name": { "type": ["string", "null"], "description": "strict: design system name (e.g. fire-design)" },
+      "name": { "type": ["string", "null"], "description": "strict: design system name (e.g. acme-ds)" },
       "rules": { "type": ["string", "null"], "description": "strict: path to the design system's rules or skill" },
       "lint": { "type": ["string", "null"], "description": "strict: lint command to run on built screens" },
       "review": { "type": ["string", "null"], "description": "strict: visual/structural review command" },

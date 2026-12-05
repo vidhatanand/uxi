@@ -50,7 +50,7 @@ Open blockers and risks: …
 MOCK: …
 DS-EXT: <new components/patterns needed outside a strict design system, or "none">
 Screens: <name> · <URL or board> · baseline <shot> · <n> acceptance criteria · components <…> (full spec: ship.json)
-Next: the 5-person test · implementation notes
+Next: the 5-person test · panel · DS-EXT proposals · implementation notes
 ```
 
 ## REPORT.md (audit)
@@ -99,9 +99,10 @@ Still unproven (needs real 5-person test): <preferences, willingness to trust/ad
 
 ## Machine-readable (`schemas/`)
 Beside the pages, for hosts and coding agents; the schema is the format, and `scripts/check.mjs` validates.
-- `findings.json` (`uxi.findings/1`): each issue line split into fields (`severity`, `altitude`, `label`, `participant`, `state`, `what` → `consequence` → `fix`, `test`), plus `lens` ux|ui, `paths` (`path:line`), `urls`, `shots`; and the report's scope, verdict, parity, walks, keep, next.
+- `findings.json` (`uxi.findings/1`): `mode` (`audit | lean | full | ui | system | map | panel`), each issue line split into fields (`severity`, `altitude`, `label`, `participant`, `state`, `what` → `consequence` → `fix`, `test`), plus `lens` ux|ui, `paths` (`path:line`), `urls`, `shots`; and the report's scope, verdict, parity, walks, keep, next.
 - `system.json` (`uxi.system/1`): DTCG tokens and component cards (props with type, enum values, default, required; parts; states; usage, do, don't; example).
-- `ship.json` (`uxi.ship/1`): SHIP's fields and, per screen, URL or board, states, baseline shots, acceptance criteria, tokens and components used; after **Implement**, its `implementation` (branch, checks, comparison, reviews, gaps).
+- `ship.json` (`uxi.ship/1`): SHIP's fields (including top-level and per-screen `ds_extensions`) and, per screen, URL or board, states, baseline shots, acceptance criteria, tokens and components used; after **Implement**, its `implementation` (branch, checks, comparison, reviews, gaps).
+- `uxi-host.json` (`uxi.host/1`, validated via `host.mjs` or `check.mjs --schema=host`): the five host seams (`browser`, `ask`, `prototypes`, `design_system` including `kind: "strict"`, `implementation`) plus `review`, `code_dir`, `blind`, and `budget_usd`.
 
 ## Test kit (Full; optional in Lean)
 Five people who match `<participant>`. One setup line. 3–5 tasks phrased as goals, not instructions. For each task: the success criterion, what to watch for, and the result that would change the design. After each task, ask: "What do you think happens when you click X?"
